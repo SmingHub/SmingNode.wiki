@@ -69,6 +69,7 @@ Section for automatic trigers - scripts\algorithms which do actions automaticall
 
 ```JS
 "TriggerName": "doTrigAction();"
+```
 
 ## timers
 Timers section. Timer can do any action with configured inteval
