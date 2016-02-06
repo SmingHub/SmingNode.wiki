@@ -25,7 +25,7 @@ Typical block for sensor with single pin and single value:
 {
   "type": "DS1820", // Sensor type, optional if SensorName == type
   "pins": 2, // Connected to pin 2
-  "output": "t_external", // How output variable should be named (sensor has value, so it's single name)
+  "output": "t_external", // How output variable should be named (sensor has one value, so it's single name)
   "changed": "doSomething();" // We can add our scripting here, optional
 }
 ```
