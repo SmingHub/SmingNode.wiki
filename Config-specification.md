@@ -30,7 +30,7 @@ Typical block for sensor with single pin and single value:
 }
 ```
 
-Typical block for sensor with multiple pins and multiple output values (shouldn't be in same time, just example):
+Typical block for sensor with multiple pins and multiple output values (not required to be both in same time, just example):
 ```JS
 "SecondSensorName": // It will be used as name of variable
 {
