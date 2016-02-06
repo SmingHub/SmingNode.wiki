@@ -1,0 +1,82 @@
+Config contains different sections. Each section descrived part of node connections, scripts and etc.
+
+## Global section
+
+ * name
+
+## network
+Connection configuration
+
+ * ssid
+ * password
+
+## mqtt
+MQTT broker connection config
+
+ * host
+ * port
+
+## sensors
+List of attached sensors. Node will automatically read all sensors with configured interval and send data to MQTT broker, show in web interface and etc.
+
+Typical block for sensor with single pin and single value:
+```JS
+"SensorName1": // It will be used as name of variable
+{
+  "type": "DS1820", // Sensor type, optional if SensorName == type
+  "pins": 2, // Connected to pin 2
+  "output": "t_external", // How output variable should be named (sensor has value, so it's single name)
+  "changed": "doSomething();" // We can add our scripting here, optional
+}
+```
+
+Typical block for sensor with multiple pins and multiple output values:
+```JS
+"SecondSensorName": // It will be used as name of variable
+{
+  "type": "dht20900_plus", // Just for example
+  "pins": {"data": 0, "clock": 2},
+  "output": {"temperature": "t", "humidity": "rh"} // name for every sensor value
+  "changed": "doSomethingOther();"
+}
+```
+
+As result after this two configuration blocks you will have three variables on your node:
+SensorName1.t_external
+SecondSensorName.t
+SecondSensorName.rh
+
+All variables accessible via:
+ * MQTT
+ * Web interface
+ * Internal scripts (triggers can switch slaves dependent on sensor values)
+
+Also,
+ * "type" can be skipped if SensorName == SensorType
+ * "changed" can be skiped always, of course
+
+## slaves
+Section what describes slave devices which your Node will control.
+
+```JS
+"Slave1Name": pin1,
+"Slave2Name": pin2,
+...
+```
+
+## triggers
+Section for automatic trigers - scripts\algorithms which do actions automatically, without any external command. It can read sensor values and control slaves.
+
+```JS
+"TriggerName": "doTrigAction();"
+
+## timers
+Timers section. Timer can do any action with configured inteval
+
+```JS
+"TimerName1":
+{
+  "interval": 12345, // In milliseconds
+  "enabled": true, // Is timer started for begining or not (if not, it can be started after from trigger, for example)
+  "action": "doSomethingOther();"
+}
