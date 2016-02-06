@@ -42,9 +42,9 @@ Typical block for sensor with multiple pins and multiple output values (shouldn'
 ```
 
 As result after this two configuration blocks you will have three variables on your node:
-SensorName1.t_external
-SecondSensorName.t
-SecondSensorName.rh
+* SensorName1.t_external
+* SecondSensorName.t
+* SecondSensorName.rh
 
 All variables accessible via:
  * MQTT
