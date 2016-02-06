@@ -21,7 +21,7 @@ List of attached sensors. Node will automatically read all sensors with configur
 
 Typical block for sensor with single pin and single value:
 ```JS
-"SensorName1": // It will be used as name of variable
+"SensorName1": // It will be used as part of variable name
 {
   "type": "DS1820", // Sensor type, it's optional if SensorName == type
   "pins": 2, // Connected to pin 2
