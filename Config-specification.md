@@ -35,7 +35,7 @@ Typical block for sensor with multiple pins and multiple output values (not requ
 "SecondSensorName": // It will be used as name of variable
 {
   "type": "dht20900_plus", // Just for example
-  "pins": {"data": 0, "clock": 2},
+  "pins": {"data": 0, "clock": 2, "reset": 16},
   "output": {"temperature": "t", "humidity": "rh"} // name for every sensor value
   "changed": "doSomethingOther();"
 }
