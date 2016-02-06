@@ -2,7 +2,7 @@ Config contains different sections. Each section descrived part of node connecti
 
 ## Global section
 
- * name
+ * name - unique Node name
 
 ## network
 Connection configuration
