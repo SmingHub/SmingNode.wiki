@@ -1,4 +1,4 @@
-Config contains different sections. Each section descrived part of node connections, scripts and etc.
+Config contains different sections. Each section describes part of node connections, scripts and etc.
 
 ## Global section
 
