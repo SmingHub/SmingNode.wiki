@@ -23,7 +23,7 @@ Typical block for sensor with single pin and single value:
 ```JS
 "SensorName1": // It will be used as name of variable
 {
-  "type": "DS1820", // Sensor type, optional if SensorName == type
+  "type": "DS1820", // Sensor type, it's optional if SensorName == type
   "pins": 2, // Connected to pin 2
   "output": "t_external", // How output variable should be named (sensor has one value, so it's single name)
   "changed": "doSomething();" // We can add our scripting here, optional
